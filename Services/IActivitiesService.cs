@@ -6,7 +6,7 @@ namespace BeinHaZmanimFinderAPI.Services;
 public interface IActivitiesService
 
 {
-    Task<IEnumerable<ActivityPlace>> GetAllASync();
+    Task<IEnumerable<ActivityPlace>> GetAllAsync();
     Task<ActivityPlace?> GetByIdAsync(int id);
     Task<ActivityPlace?> CreateAsync(ActivityPlace act);
     Task<bool> UpdateAsync(int id, ActivityPlace updatedAct);

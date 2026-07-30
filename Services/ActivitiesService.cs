@@ -16,6 +16,7 @@ public class ActivitiesService : IActivitiesService
         var allAct = await _activitiesRepo.GetAllAsync();
         return allAct;
     }
+
     public async Task<ActivityPlace?> GetByIdAsync(int id)
     {
         var theAct = await _activitiesRepo.GetByIdAsync(id);
