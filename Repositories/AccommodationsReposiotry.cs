@@ -52,7 +52,7 @@ public class AccommodationsReposiotry : IAccommodationsReposiotry
             },
 
         };
-        _nextId = 4; //Need to changed
+        _nextId = _accommodations.Max(a => a.Id) + 1;
     }
 
     public async Task<IEnumerable<Accommodation>> GetAllAsync()

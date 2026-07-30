@@ -71,8 +71,20 @@ public class ActivityPlacesController : ControllerBase
         return NoContent();
     }
 
+    //LINQ
 
+    [HttpGet("search")]
+    public async Task<ActionResult<IEnumerable<ActivityPlace>>> SearchOptionalAsync([FromQuery] string? category,
+                        [FromQuery] string? city, [FromQuery] decimal? maxPrice, [FromQuery] string? audience)
+    {
+        var result = await _activitiesService.SearchOptionalAsync(category, city, maxPrice, audience);
+
+        return Ok(result);
+    }
 
 
 }
+
+
+
 

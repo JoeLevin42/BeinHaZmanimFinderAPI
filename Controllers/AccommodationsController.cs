@@ -16,6 +16,7 @@ public class AccommodationsController : ControllerBase
         _accommodationsService = accommodationsService;
     }
 
+
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Accommodation>>> GetAllAsync()
     {
@@ -69,5 +70,24 @@ public class AccommodationsController : ControllerBase
         }
         return NoContent();
     }
-      
+
+    //LINQ
+
+    [HttpGet("search")]
+    public async Task<ActionResult<IEnumerable<Accommodation>>> SearchOptionalAsync([FromQuery] string? city,
+                                                      [FromQuery] decimal? maxPrice, [FromQuery] bool? accessible)
+    {
+        var result = await _accommodationsService.SearchOptionalAsync(city, maxPrice, accessible);
+
+        return Ok(result);
+
+    }
+
+    [HttpGet("types")]
+    public async Task<ActionResult<IEnumerable<Accommodation>>> GetAllAccTypesAsync()
+    {
+        var allTypes = await _accommodationsService.GetAllAccTypesAsync();
+        return Ok(allTypes);
+    }
+
 }

@@ -12,4 +12,6 @@ public interface IAccommodationsService
     Task<Accommodation?> CreateAsync(Accommodation acc);
     Task<bool> UpdateAsync(int id, Accommodation acc);
     Task<bool> DeleteAsync(int d);
+    Task<IEnumerable<Accommodation>> SearchOptionalAsync(string? city, decimal? maxPrice, bool? accessible);
+    Task<IEnumerable<string>> GetAllAccTypesAsync();
 }

@@ -53,7 +53,7 @@ public class ActivitiesRepository : IActivitiesRepository
                 RequiresKashrut = false
                 },
         };
-        _nextId = 4; // To be the the max wiht linw
+        _nextId = _activities.Max(a => a.Id) +1; 
     }
 
     public async Task<IEnumerable<ActivityPlace>> GetAllAsync()

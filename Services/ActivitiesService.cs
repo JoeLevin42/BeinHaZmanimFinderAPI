@@ -53,5 +53,33 @@ public class ActivitiesService : IActivitiesService
         return isDeleted;
     }
 
+    //LINQ
 
+    public async Task<IEnumerable<ActivityPlace>> SearchOptionalAsync(string? category , string? city,
+                                                                             decimal? maxPrice, string? audience)
+    {
+        var allAct = await _activitiesRepo.GetAllAsync();
+        var query = allAct;
+        if (category != null)
+        {
+            query = query.Where(a => a.Category == category);
+        }
+        if (city != null)
+            {
+                query = query.Where(a => a.City == city);
+            }
+        if (maxPrice != null)
+        {
+            query = query.Where(a => a.PricePerPerson <= maxPrice);
+        }
+        if (audience != null)
+        {
+            query = query.Where(a => a.TargetAudience == audience);
+        }
+        
+        var result = query.OrderBy(a => a.PricePerPerson).
+                ThenBy(a => a.Name).ToList();
+
+        return result;
+    }
 }
