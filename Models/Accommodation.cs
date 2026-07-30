@@ -16,7 +16,7 @@ public class Accommodation
 
     [Required(ErrorMessage = "This is required")]
     [StringLength(30, ErrorMessage = "This is can be max 30 chars")]
-    [RegularExpression("^Hotel|Vacation|$Apartment|Guest House|Zimmer|Resort|Hostel")]
+    [RegularExpression("^Hotel|Vacation|Apartment|Guest House|Zimmer|Resort|Hostel$")]
     public string AccommodationType { get; set; } = string.Empty;
 
 
