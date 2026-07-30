@@ -16,7 +16,7 @@ ActivityPlacesController:
 
 Services interface:
 
-## IAccommodationsService:
+## IActivitiesService:
 
 ```
     Task<IEnumerable<ActivityPlace>> GetAllAsync();
@@ -28,7 +28,7 @@ Services interface:
                                                                              decimal? maxPrice, string? audience);
 ```
 
-## IActivitiesService:
+## IAccommodationsService:
 
 ```
 
